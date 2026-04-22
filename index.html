@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>食品安全题库刷题</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+  <main class="layout">
+    <aside class="panel controls">
+      <h1>食品安全题库刷题</h1>
+      <p class="sub" id="metaInfo">加载题库中...</p>
+
+      <label class="field">
+        <span>题型</span>
+        <select id="typeFilter">
+          <option value="all">全部题型</option>
+          <option value="single">单选题</option>
+          <option value="multiple">多选题</option>
+          <option value="judge">判断题</option>
+        </select>
+      </label>
+
+      <label class="toggle">
+        <input type="checkbox" id="shuffleToggle">
+        <span>随机顺序</span>
+      </label>
+
+      <button id="startBtn" class="btn primary">开始/重置本轮</button>
+
+      <div class="stats">
+        <div class="stat-row"><span>本轮题数</span><strong id="roundCount">0</strong></div>
+        <div class="stat-row"><span>已判题</span><strong id="answeredCount">0</strong></div>
+        <div class="stat-row"><span>答对</span><strong id="correctCount">0</strong></div>
+        <div class="stat-row"><span>正确率</span><strong id="accuracy">0%</strong></div>
+      </div>
+    </aside>
+
+    <section class="panel question-wrap">
+      <div class="question-top">
+        <span id="typeBadge" class="badge">-</span>
+        <span id="positionText">0 / 0</span>
+      </div>
+
+      <h2 id="questionText" class="question-text">请先点击“开始/重置本轮”。</h2>
+
+      <form id="optionsForm" class="options"></form>
+
+      <div class="question-actions">
+        <div class="nav-buttons">
+          <button id="prevBtn" class="btn">上一题</button>
+          <button id="nextBtn" class="btn">下一题</button>
+        </div>
+
+        <div class="action-buttons">
+          <button id="revealBtn" class="btn">显示答案</button>
+        </div>
+      </div>
+
+      <div id="feedback" class="feedback"></div>
+    </section>
+  </main>
+
+  <script src="./questions-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
